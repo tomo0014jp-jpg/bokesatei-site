@@ -18,7 +18,9 @@
   //   'SELF_AD'  : 自社サービス(TateGaki)のバナー
   //   'SPONSOR'  : 個別スポンサーのバナー(SPONSOR_AD を埋めてから切替)
   //   'ADSENSE'  : Google AdSense(ADSENSE_CLIENT / ADSENSE_SLOT を埋めてから切替)
-  //   'NONE'     : 広告を出さない(枠は高さゼロのまま潰れる)
+  //   'NONE'     : 広告を出さない(枠を畳む)
+  //
+  // バナーは必ず 2:1(512×256 等)で用意する。発表ページは枠をこの比率で先に確保している(CLS防止)
   // ------------------------------------------------------------------
   var AD_MODE = 'SELF_AD';
 
@@ -42,7 +44,7 @@
   // a を display:block にするのは必須: inline-block だと幅が中身依存になり、
   // 画像の読込前は intrinsic 幅が無いため width:100% が解決できず枠ごと 0×0 に潰れる。
   var CSS = [
-    '.ad{margin:22px 0}',
+    '.ad{margin:22px auto}',
     '.ad a{display:block;max-width:512px;margin:0 auto;line-height:0;text-decoration:none}',
     '.ad img{display:block;width:100%;height:auto;border-radius:8px}'
   ].join('');
@@ -57,6 +59,15 @@
     style.id = 'ad-css';
     style.textContent = CSS;
     document.head.appendChild(style);
+  }
+
+  /**
+   * 広告を出さない枠を畳む。発表ページのCSSは枠の寸法を先に確保している(CLS防止。SPEC 6.2/D20)ので、
+   * 出さないときは確保分を消す(この時だけ下の内容が上にずれる=広告停止時のみ・許容)。
+   */
+  function collapse(el) {
+    el.textContent = '';
+    el.style.display = 'none';
   }
 
   /** 枠を空にして描画準備。textContent='' で既存内容を消す(innerHTML は使わない) */
@@ -87,7 +98,7 @@
     img.decoding = 'async';
     // 画像が落ちている場合は枠ごと消す(発表ページに壊れた画像アイコンを残さない)
     img.onerror = function () {
-      if (a.parentNode) a.parentNode.textContent = '';
+      if (a.parentNode) collapse(a.parentNode);
     };
 
     a.appendChild(img);
@@ -103,7 +114,7 @@
   }
 
   function renderAdsense(targets) {
-    if (!ADSENSE_CLIENT || !ADSENSE_SLOT) return; // 未設定なら枠を空のままにする
+    if (!ADSENSE_CLIENT || !ADSENSE_SLOT) return targets.forEach(collapse); // 未設定なら枠を畳む
     injectCss();
 
     if (!document.getElementById('adsense-lib')) {
@@ -137,7 +148,8 @@
     if (AD_MODE === 'ADSENSE') return renderAdsense(targets);
     if (AD_MODE === 'SELF_AD') return renderBanner(targets, SELF_AD);
     if (AD_MODE === 'SPONSOR' && SPONSOR_AD) return renderBanner(targets, SPONSOR_AD);
-    // 'NONE' / 未設定のスポンサー枠 → 何も描画しない
+    // 'NONE' / 未設定のスポンサー枠 → 枠を畳む
+    targets.forEach(collapse);
   }
 
   if (document.readyState === 'loading') {
