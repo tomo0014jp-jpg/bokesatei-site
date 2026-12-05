@@ -1,0 +1,35 @@
+/* 運営者情報・規約ページ共通(/about/ /privacy/ /terms/)。配色は /sponsor/ と同系統 */
+:root{--ink:#14110f;--ink2:#1c1815;--paper:#ece3d3;--sumi:#d8cbb3;--shu:#c0392b;--shu-l:#e0503f;--gold:#cda349;--muted:#a49a8a;--line:rgba(216,203,179,.16);--mincho:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP",serif}
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{background:var(--ink);color:var(--paper);font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;-webkit-font-smoothing:antialiased;line-height:1.9}
+.brand,h1,h2{font-family:var(--mincho)}
+a{color:var(--gold);text-decoration:none}
+a:hover{text-decoration:underline}
+.home{position:fixed;top:10px;left:10px;z-index:50;padding:7px 12px;font-size:12px;letter-spacing:.05em;line-height:1;color:var(--sumi);background:rgba(20,17,15,.72);border:1px solid rgba(216,203,179,.22);border-radius:999px}
+.home:hover{text-decoration:none}
+.wrap{max-width:680px;margin:0 auto;padding:44px 20px 40px}
+.brand{text-align:center;font-size:22px;letter-spacing:.16em;font-weight:700}
+.brand .shu{color:var(--shu-l)}
+.rule{width:120px;height:2px;background:var(--gold);margin:20px auto 24px}
+h1{font-size:26px;line-height:1.6;font-weight:700;text-align:center;letter-spacing:.04em;margin:0 0 6px}
+.subhead{text-align:center;color:var(--muted);font-size:12px;letter-spacing:.18em;margin:0 0 26px}
+.lead{font-size:15px;color:var(--sumi);margin:0 0 8px}
+section{padding:26px 0;border-top:1px solid var(--line)}
+h2{font-size:18px;letter-spacing:.06em;margin:0 0 12px;font-weight:700}
+p,li,dd{font-size:14px;color:var(--sumi)}
+p{margin:0 0 12px}
+ol,ul{margin:0 0 12px;padding-left:1.4em}
+li{margin:0 0 6px}
+.steps b{color:var(--gold);margin-right:4px}
+.info{display:grid;grid-template-columns:7.5em 1fr;gap:10px 14px;margin:0}
+.info dt{font-size:13px;color:var(--muted)}
+.info dd{margin:0;word-break:break-word}
+.note{font-size:12px;color:var(--muted)}
+.links{list-style:none;padding:0}
+.date{color:var(--muted);font-size:12px;text-align:right;margin-top:18px}
+.cta-wrap{text-align:center;padding:30px 0 0;border-top:1px solid var(--line)}
+.cta{display:inline-block;padding:14px 34px;background:var(--shu);color:#fff;border-radius:10px;font-family:var(--mincho);font-size:17px;font-weight:700;letter-spacing:.08em}
+.cta:hover{background:var(--shu-l);text-decoration:none}
+footer{text-align:center;padding:30px 20px 48px;color:var(--muted);font-size:12px;letter-spacing:.06em;line-height:2}
+footer a{color:var(--muted)}
+@media (max-width:480px){.info{grid-template-columns:1fr;gap:2px}.info dd{margin-bottom:10px}}

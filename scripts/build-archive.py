@@ -206,7 +206,7 @@ def render(items):
         '</header>',
         '\n'.join(out),
         '<div style="text-align:center"><a class="cta" href="/play/">今日のお題に挑戦 →</a></div>',
-        '<footer>AIボケ査定 / bokesatei.com<br><a href="/">トップ</a> ・ <a href="/sponsor/">広告掲載</a></footer>',
+        '<footer>AIボケ査定 / bokesatei.com<br><a href="/">トップ</a> ・ <a href="/sponsor/">広告掲載</a> ・ <a href="/about/">運営者情報</a> ・ <a href="/terms/">利用規約</a> ・ <a href="/privacy/">プライバシーポリシー</a></footer>',
         '</main>',
         '</body></html>',
         '',

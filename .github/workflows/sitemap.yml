@@ -7,6 +7,9 @@ on:
       - 'docs/r/**'
       - 'docs/index.html'
       - 'docs/sponsor/**'
+      - 'docs/about/**'
+      - 'docs/terms/**'
+      - 'docs/privacy/**'
       - 'scripts/**'
       - '.github/workflows/sitemap.yml'
   workflow_dispatch:
