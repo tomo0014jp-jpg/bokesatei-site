@@ -15,6 +15,8 @@ from html.parser import HTMLParser
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs')
 SITE = 'https://bokesatei.com'
 DATE_RE = re.compile(r'^\d{4}-\d{2}-\d{2}$')
+FONT_CSS = ('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700'
+            '&amp;family=Noto+Serif+JP:wght@500;700&amp;display=swap')
 
 
 class PageParser(HTMLParser):
@@ -192,7 +194,9 @@ def render(items):
         '<meta name="twitter:card" content="summary_large_image">',
         '<link rel="preconnect" href="https://fonts.googleapis.com">',
         '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>',
-        '<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;700&display=swap" rel="stylesheet">',
+        # フォントは描画を止めない読み込み(SPEC 6.2/D21)
+        '<link rel="stylesheet" href="%s" media="print" onload="this.media=\'all\'">' % FONT_CSS,
+        '<noscript><link rel="stylesheet" href="%s"></noscript>' % FONT_CSS,
         '<script type="application/ld+json">%s</script>' % ld_json,
         '<style>%s</style>' % CSS,
         '</head><body>',
